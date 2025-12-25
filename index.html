@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крестики-нолики - Играй и выигрывай!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-wrapper">
+            <h1 class="title">✨ Крестики-нолики ✨</h1>
+            <p class="subtitle">Сыграй с компьютером и выиграй промокод!</p>
+            
+            <div class="game-board" id="gameBoard">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            
+            <div class="game-status" id="gameStatus">
+                <p>Твой ход! Выбери клетку</p>
+            </div>
+            
+            <div class="promo-modal" id="promoModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>🎉 Поздравляем! 🎉</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p class="congrats-text">Ты выиграла!</p>
+                        <div class="promo-code-container">
+                            <p class="promo-label">Твой промокод на скидку:</p>
+                            <div class="promo-code" id="promoCode">XXXXX</div>
+                        </div>
+                        <button class="btn-play-again" onclick="resetGame()">Играть снова</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="lose-modal" id="loseModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>😔 Не повезло...</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p class="lose-text">На этот раз победил компьютер</p>
+                        <button class="btn-play-again" onclick="resetGame()">Попробовать ещё раз</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="draw-modal" id="drawModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>🤝 Ничья!</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p class="draw-text">Никто не выиграл. Попробуй ещё раз!</p>
+                        <button class="btn-play-again" onclick="resetGame()">Играть снова</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="auth-modal" id="authModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>🔐 Вход через Telegram</h2>
+                    </div>
+                    <div class="modal-body">
+                        <p class="auth-text">Для начала игры необходимо авторизоваться через Telegram</p>
+                        <div id="telegram-login-container" class="telegram-login-container"></div>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <p class="welcome-text">Привет, <span id="userName"></span>! 🎉</p>
+                            <button class="btn-play-again" onclick="startGameAfterAuth()">Начать игру</button>
+                            <button class="btn-logout" onclick="logout()" style="margin-top: 15px; padding: 10px 20px; background: #ffc0d9; color: #d63384; border: none; border-radius: 10px; cursor: pointer; font-size: 0.9em;">Выйти</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-reset" id="resetBtn" onclick="resetGame()">Начать заново</button>
+        </div>
+    </div>
+    
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
